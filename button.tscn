@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdjki03sg0cpp"]
+
+[ext_resource type="Script" uid="uid://cljeihg2bq6lo" path="res://button.gd" id="1_n4tde"]
+[ext_resource type="Texture2D" uid="uid://cjxfncrd1qb43" path="res://Assets/Sprites/tile507.png" id="2_n4tde"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4amfo"]
+size = Vector2(14, 14)
+
+[node name="Button" type="Area2D"]
+script = ExtResource("1_n4tde")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_n4tde")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4amfo")

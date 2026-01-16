@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6i1lvo4icai4"]
+
+[ext_resource type="Script" uid="uid://2262wy4yd0a2" path="res://door.gd" id="1_v6xrn"]
+[ext_resource type="Texture2D" uid="uid://dtfbubcu6pc5e" path="res://Assets/Sprites/tile457.png" id="2_v6xrn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6xrn"]
+size = Vector2(14, 13)
+
+[node name="Door" type="StaticBody2D"]
+script = ExtResource("1_v6xrn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_v6xrn")
+region_rect = Rect2(374, 256, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_v6xrn")

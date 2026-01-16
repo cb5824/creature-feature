@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://dj1y58kfh8uvp"]
+
+[ext_resource type="Texture2D" uid="uid://cj500v36e8cif" path="res://Assets/Sprites/littleGuyRed.png" id="1_cha8u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ava0"]
+atlas = ExtResource("1_cha8u")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkejj"]
+atlas = ExtResource("1_cha8u")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w540x"]
+atlas = ExtResource("1_cha8u")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hfpfa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ava0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkejj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w540x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="redGuy" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_hfpfa")
+autoplay = "default"

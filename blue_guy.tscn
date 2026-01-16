@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://cj161lqv3pvcm"]
+
+[ext_resource type="Texture2D" uid="uid://bisr0gosddquy" path="res://Assets/Sprites/littleGuy.png" id="1_usltr"]
+[ext_resource type="Script" uid="uid://2aw1iwnf84xk" path="res://blue_guy.gd" id="2_ltacj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltacj"]
+atlas = ExtResource("1_usltr")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvyax"]
+atlas = ExtResource("1_usltr")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1blc"]
+atlas = ExtResource("1_usltr")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smra0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltacj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvyax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1blc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="blueGuy" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_smra0")
+autoplay = "default"
+frame = 2
+frame_progress = 0.1187728
+script = ExtResource("2_ltacj")

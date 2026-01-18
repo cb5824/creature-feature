@@ -13,7 +13,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: CharacterBody2D) -> void:
 #	check if lowest on stack is pidgeon
-	if body.stack[0] == "pidgeon":
+	if body.stack[0].critter_type == "pidgeon":
 		print("hi")
 		body.remove_bottom_guy()
 		body.repeat_move();

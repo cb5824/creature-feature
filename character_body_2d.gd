@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 const tile_size: Vector2 = Vector2(16, 16)
 var sprite_node_pos_tween: Tween
-var redGuy = preload("res://red_guy.tscn")
-var blueGuy = preload("res://blue_guy.tscn")
+var possum = preload("res://possum.tscn")
+var pidgeon = preload("res://pidgeon.tscn")
 var last_move: String
 var instance
 
@@ -28,6 +28,10 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_right") and !$right.is_colliding():
 		_move(Vector2(1,0))
 		last_move = "right"
+		
+#		trigger bottommost critter on space
+	if Input.is_action_just_pressed("activate_critter"):
+		activate_bottom_guy(stack[0])
 
 func _move(dir: Vector2):
 	global_position += dir * tile_size
@@ -43,14 +47,15 @@ func _move(dir: Vector2):
 func add_guy(guy_type: String) -> void:
 	
 	if stack.size() < GlobalVariables.max_stack:
-		stack.append(guy_type)	
 		match guy_type:
 			"red":
-				instance = redGuy.instantiate()
+				instance = possum.instantiate()
 			"pidgeon":
-				instance = blueGuy.instantiate()
+				instance = pidgeon.instantiate()
+		stack.append(instance)	
 		instance.offset.y = -12 * (stack.size() -1)
 		base_node.add_child(instance)
+		
 
 func kill_stack() -> void:
 	print("ya dead")
@@ -79,3 +84,7 @@ func remove_bottom_guy() -> void:
 		stack.pop_front();
 		for i in new_children.size():
 			new_children[i].offset.y = -12 * (i -1)
+
+func activate_bottom_guy(guy):
+	print(guy.critter_type)
+	remove_bottom_guy()

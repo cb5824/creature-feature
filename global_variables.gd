@@ -1,6 +1,6 @@
 extends Node
 
-var max_stack = 2
+var max_stack = 10
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

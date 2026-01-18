@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://cj161lqv3pvcm"]
 
 [ext_resource type="Texture2D" uid="uid://bisr0gosddquy" path="res://Assets/Sprites/littleGuy.png" id="1_usltr"]
-[ext_resource type="Script" uid="uid://2aw1iwnf84xk" path="res://blue_guy.gd" id="2_ltacj"]
+[ext_resource type="Script" uid="uid://2aw1iwnf84xk" path="res://pidgeon.gd" id="2_ltacj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ltacj"]
 atlas = ExtResource("1_usltr")

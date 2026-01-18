@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://dj1y58kfh8uvp"]
+[gd_scene load_steps=7 format=3 uid="uid://dj1y58kfh8uvp"]
 
 [ext_resource type="Texture2D" uid="uid://cj500v36e8cif" path="res://Assets/Sprites/littleGuyRed.png" id="1_cha8u"]
+[ext_resource type="Script" uid="uid://b3ug73ptaygaa" path="res://possum.gd" id="2_0ava0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ava0"]
 atlas = ExtResource("1_cha8u")
@@ -31,6 +32,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="redGuy" type="AnimatedSprite2D"]
+[node name="possum" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_hfpfa")
 autoplay = "default"
+script = ExtResource("2_0ava0")

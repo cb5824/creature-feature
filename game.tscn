@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://cbiricd6espnj" path="res://global_variables.gd" id="1_j5wjh"]
 [ext_resource type="Script" uid="uid://dfjtrbm5o0y2w" path="res://character_body_2d.gd" id="2_feb5d"]
 [ext_resource type="Texture2D" uid="uid://n25ksggf4c3w" path="res://Assets/Sprites/shadow.png" id="3_fc0e3"]
-[ext_resource type="Script" uid="uid://bma5gu4dtq2xr" path="res://red_guy_pickup.gd" id="5_ryrav"]
-[ext_resource type="PackedScene" uid="uid://dj1y58kfh8uvp" path="res://red_guy.tscn" id="6_ryrav"]
+[ext_resource type="Script" uid="uid://bma5gu4dtq2xr" path="res://newGuy.gd" id="5_ryrav"]
+[ext_resource type="PackedScene" uid="uid://dj1y58kfh8uvp" path="res://possum.tscn" id="6_ryrav"]
 [ext_resource type="PackedScene" uid="uid://do4ag3scnfd4c" path="res://pit.tscn" id="7_j5wjh"]
 [ext_resource type="Script" uid="uid://d3gnh03bum1rf" path="res://pit.gd" id="8_vef74"]
 [ext_resource type="PackedScene" uid="uid://b6i1lvo4icai4" path="res://door.tscn" id="9_hve3p"]
@@ -609,25 +609,25 @@ tile_set = SubResource("TileSet_feb5d")
 tile_map_data = PackedByteArray("AAAHAAIAAAALAAUAAAAHAAMAAAARAAIAAAAHAAQAAAARAAMAAAAIAAIAAAAMAAUAAAAIAAMAAAASAAIAAAAIAAQAAAASAAMAAAAJAAIAAAAMAAUAAAAJAAMAAAASAAIAAAAJAAQAAAAPAAoAAAAKAAIAAAANAAUAAAAKAAMAAAATAAIAAAAKAAQAAAATAAMAAAAJAAgAAAALAAUAAAAJAAkAAAARAAIAAAAJAAoAAAARAAMAAAAKAAgAAAAMAAUAAAAKAAkAAAASAAIAAAAKAAoAAAASAAMAAAALAAgAAAAMAAUAAAALAAkAAAASAAIAAAALAAoAAAAPAAoAAAAMAAgAAAANAAUAAAAMAAkAAAATAAIAAAAMAAoAAAATAAMAAAAOAAYAAAALAAUAAAAOAAcAAAARAAIAAAAOAAgAAAARAAMAAAAPAAYAAAAMAAUAAAAPAAcAAAASAAIAAAAPAAgAAAASAAMAAAAQAAYAAAAMAAUAAAAQAAcAAAASAAIAAAAQAAgAAAAPAAoAAAARAAYAAAANAAUAAAARAAcAAAATAAIAAAARAAgAAAATAAMAAAAOAAsAAAALAAUAAAAOAAwAAAARAAIAAAAOAA0AAAARAAMAAAAPAAsAAAAMAAUAAAAPAAwAAAASAAIAAAAPAA0AAAASAAMAAAAQAAsAAAAMAAUAAAAQAAwAAAASAAIAAAAQAA0AAAAPAAoAAAARAAsAAAANAAUAAAARAAwAAAATAAIAAAARAA0AAAATAAMAAAAEAAgAAAALAAUAAAAEAAkAAAARAAIAAAAEAAoAAAARAAMAAAAFAAgAAAAMAAUAAAAFAAkAAAASAAIAAAAFAAoAAAASAAMAAAAGAAgAAAAMAAUAAAAGAAkAAAASAAIAAAAGAAoAAAAPAAoAAAAHAAgAAAANAAUAAAAHAAkAAAATAAIAAAAHAAoAAAATAAMAAAAAAAgAAAALAAUAAAAAAAkAAAARAAIAAAAAAAoAAAARAAMAAAABAAgAAAAMAAUAAAABAAkAAAASAAIAAAABAAoAAAASAAMAAAACAAgAAAAMAAUAAAACAAkAAAASAAIAAAACAAoAAAAPAAoAAAADAAgAAAANAAUAAAADAAkAAAATAAIAAAADAAoAAAATAAMAAAAUAAYAAAALAAUAAAAUAAcAAAARAAIAAAAUAAgAAAARAAMAAAAVAAYAAAAMAAUAAAAVAAcAAAASAAIAAAAVAAgAAAASAAMAAAAWAAYAAAAMAAUAAAAWAAcAAAASAAIAAAAWAAgAAAAPAAoAAAAXAAYAAAANAAUAAAAXAAcAAAATAAIAAAAXAAgAAAATAAMAAAACAAIAAAALAAUAAAACAAMAAAARAAIAAAACAAQAAAARAAMAAAADAAIAAAAMAAUAAAADAAMAAAASAAIAAAADAAQAAAASAAMAAAAEAAIAAAAMAAUAAAAEAAMAAAASAAIAAAAEAAQAAAAPAAoAAAAFAAIAAAANAAUAAAAFAAMAAAATAAIAAAAFAAQAAAATAAMAAAAMAAIAAAALAAUAAAAMAAMAAAARAAIAAAAMAAQAAAARAAMAAAANAAIAAAAMAAUAAAANAAMAAAASAAIAAAANAAQAAAASAAMAAAAOAAIAAAAMAAUAAAAOAAMAAAASAAIAAAAOAAQAAAAPAAoAAAAPAAIAAAANAAUAAAAPAAMAAAATAAIAAAAPAAQAAAATAAMAAAAQAAIAAAALAAUAAAAQAAMAAAARAAIAAAAQAAQAAAARAAMAAAARAAIAAAAMAAUAAAARAAMAAAASAAIAAAARAAQAAAASAAMAAAASAAIAAAAMAAUAAAASAAMAAAASAAIAAAASAAQAAAAPAAoAAAATAAIAAAANAAUAAAATAAMAAAATAAIAAAATAAQAAAATAAMAAAA=")
 tile_set = SubResource("TileSet_feb5d")
 
-[node name="redGuyPickup" type="Area2D" parent="."]
+[node name="newGuy" type="Area2D" parent="."]
 position = Vector2(72, 24)
 script = ExtResource("5_ryrav")
 
-[node name="redGuy" parent="redGuyPickup" instance=ExtResource("6_ryrav")]
+[node name="possum" parent="newGuy" instance=ExtResource("6_ryrav")]
 autoplay = ""
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="redGuyPickup"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="newGuy"]
 scale = Vector2(0.9, 0.9)
 shape = SubResource("RectangleShape2D_ryrav")
 
-[node name="redGuyPickup3" type="Area2D" parent="."]
+[node name="newGuy3" type="Area2D" parent="."]
 position = Vector2(136, 24)
 script = ExtResource("5_ryrav")
 
-[node name="redGuy" parent="redGuyPickup3" instance=ExtResource("6_ryrav")]
+[node name="possum" parent="newGuy3" instance=ExtResource("6_ryrav")]
 autoplay = ""
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="redGuyPickup3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="newGuy3"]
 scale = Vector2(0.9, 0.9)
 shape = SubResource("RectangleShape2D_ryrav")
 
@@ -641,14 +641,16 @@ position = Vector2(208, 128)
 position = Vector2(96, 64)
 script = ExtResource("8_vef74")
 
-[node name="redGuyPickup2" type="Area2D" parent="."]
+[node name="newGuy2" type="Area2D" parent="."]
 position = Vector2(104, 24)
 script = ExtResource("5_ryrav")
 
-[node name="redGuy" parent="redGuyPickup2" instance=ExtResource("6_ryrav")]
+[node name="possum" parent="newGuy2" instance=ExtResource("6_ryrav")]
 autoplay = ""
+frame = 2
+frame_progress = 0.9609924
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="redGuyPickup2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="newGuy2"]
 scale = Vector2(0.9, 0.9)
 shape = SubResource("RectangleShape2D_ryrav")
 
@@ -691,14 +693,14 @@ hit_from_inside = true
 [node name="Shadow" type="Sprite2D" parent="CharacterBody2D"]
 texture = ExtResource("3_fc0e3")
 
-[connection signal="area_entered" from="redGuyPickup" to="CharacterBody2D" method="_on_red_guy_pickup_area_entered"]
-[connection signal="body_entered" from="redGuyPickup" to="redGuyPickup" method="_on_body_entered"]
-[connection signal="body_entered" from="redGuyPickup" to="CharacterBody2D" method="_on_red_guy_pickup_body_entered"]
-[connection signal="area_entered" from="redGuyPickup3" to="CharacterBody2D" method="_on_red_guy_pickup_area_entered"]
-[connection signal="body_entered" from="redGuyPickup3" to="redGuyPickup3" method="_on_body_entered"]
-[connection signal="body_entered" from="redGuyPickup3" to="CharacterBody2D" method="_on_red_guy_pickup_body_entered"]
+[connection signal="area_entered" from="newGuy" to="CharacterBody2D" method="_on_red_guy_pickup_area_entered"]
+[connection signal="body_entered" from="newGuy" to="newGuy" method="_on_body_entered"]
+[connection signal="body_entered" from="newGuy" to="CharacterBody2D" method="_on_red_guy_pickup_body_entered"]
+[connection signal="area_entered" from="newGuy3" to="CharacterBody2D" method="_on_red_guy_pickup_area_entered"]
+[connection signal="body_entered" from="newGuy3" to="newGuy3" method="_on_body_entered"]
+[connection signal="body_entered" from="newGuy3" to="CharacterBody2D" method="_on_red_guy_pickup_body_entered"]
 [connection signal="body_entered" from="Pit" to="Pit" method="_on_body_entered"]
-[connection signal="area_entered" from="redGuyPickup2" to="CharacterBody2D" method="_on_red_guy_pickup_area_entered"]
-[connection signal="body_entered" from="redGuyPickup2" to="redGuyPickup2" method="_on_body_entered"]
-[connection signal="body_entered" from="redGuyPickup2" to="CharacterBody2D" method="_on_red_guy_pickup_body_entered"]
+[connection signal="area_entered" from="newGuy2" to="CharacterBody2D" method="_on_red_guy_pickup_area_entered"]
+[connection signal="body_entered" from="newGuy2" to="newGuy2" method="_on_body_entered"]
+[connection signal="body_entered" from="newGuy2" to="CharacterBody2D" method="_on_red_guy_pickup_body_entered"]
 [connection signal="body_entered" from="Button" to="Button" method="_on_body_entered"]

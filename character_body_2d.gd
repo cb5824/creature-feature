@@ -13,7 +13,8 @@ var instance
 
 
 func _ready() -> void:
-	add_guy("pidgeon")
+	var firstGuy = get_parent().startingCritter
+	add_guy(firstGuy)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_up") and !$up.is_colliding():
@@ -86,5 +87,5 @@ func remove_bottom_guy() -> void:
 			new_children[i].offset.y = -12 * (i -1)
 
 func activate_bottom_guy(guy):
-	print(guy.critter_type)
+	guy.activate(self.global_position)
 	remove_bottom_guy()

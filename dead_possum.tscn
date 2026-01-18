@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://duhqs8045dboj"]
+
+[ext_resource type="Texture2D" uid="uid://cxh5sxfbmdram" path="res://Assets/Sprites/deadPossum.png" id="1_4enma"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oc4fy"]
+size = Vector2(14, 14)
+
+[node name="deadPossum" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4enma")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_oc4fy")

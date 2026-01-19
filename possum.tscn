@@ -1,31 +1,17 @@
-[gd_scene load_steps=7 format=3 uid="uid://dj1y58kfh8uvp"]
+[gd_scene load_steps=5 format=3 uid="uid://dj1y58kfh8uvp"]
 
-[ext_resource type="Texture2D" uid="uid://cj500v36e8cif" path="res://Assets/Sprites/littleGuyRed.png" id="1_cha8u"]
+[ext_resource type="Texture2D" uid="uid://cqdp0v247l6h7" path="res://Assets/Sprites/Possum.png" id="1_4143d"]
 [ext_resource type="Script" uid="uid://b3ug73ptaygaa" path="res://possum.gd" id="2_0ava0"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0ava0"]
-atlas = ExtResource("1_cha8u")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qkejj"]
-atlas = ExtResource("1_cha8u")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w540x"]
-atlas = ExtResource("1_cha8u")
-region = Rect2(32, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_xw0s3"]
+atlas = ExtResource("1_4143d")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hfpfa"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0ava0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qkejj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w540x")
+"texture": SubResource("AtlasTexture_xw0s3")
 }],
 "loop": true,
 "name": &"default",
@@ -33,6 +19,7 @@ animations = [{
 }]
 
 [node name="possum" type="AnimatedSprite2D"]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_hfpfa")
 autoplay = "default"
 script = ExtResource("2_0ava0")

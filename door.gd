@@ -12,3 +12,7 @@ func _process(delta: float) -> void:
 func trigger() -> void:
 	$Sprite2D.texture = load("res://Assets/Sprites/tile520.png") 
 	$CollisionShape2D.set_deferred("disabled", true)
+
+func un_trigger() -> void:
+	$Sprite2D.texture = load("res://Assets/Sprites/tile457.png") 
+	$CollisionShape2D.set_deferred("disabled", false)

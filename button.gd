@@ -13,3 +13,8 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: CharacterBody2D) -> void:
 	connected_item.trigger();
+
+func _on_body_exited(body: CharacterBody2D) -> void:
+	var current_collisions = get_overlapping_areas()
+	if current_collisions.size() == 0:
+		connected_item.un_trigger();
